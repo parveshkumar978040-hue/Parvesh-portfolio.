@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parvesh Kumar — Portfolio &amp; Interactive Demos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040406;
+      --surface: #0a0a0f;
+      --surface-2: #11111a;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #8c93a3;
+      --crimson: #ff2438;
+      --crimson-glow: rgba(255, 36, 56, 0.25);
+      --orange: #ff5c1a;
+      --blue: #2563eb;
+      --green: #22c55e;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), #ff6b6b);
+      z-index: 999;
+      box-shadow: 0 0 12px var(--crimson);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: rgba(4, 4, 6, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand span { color: var(--crimson); }
+
+    .menu-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+    }
+
+    .menu-line {
+      width: 24px;
+      height: 2px;
+      background: var(--crimson);
+      transition: transform 0.3s;
+    }
+
+    /* Fullscreen Overlay Menu */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 6, 0.96);
+      backdrop-filter: blur(18px);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-overlay a {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .nav-overlay a:hover {
+      color: var(--crimson);
+      transform: translateX(8px);
+    }
+
+    .overlay-close {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 64px 0 72px;
+      text-align: center;
+      position: relative;
+    }
+
+    .radar-stage {
+      position: relative;
+      width: 280px;
+      height: 250px;
+      margin: 0 auto 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .radar-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 36, 56, 0.35);
+      box-shadow: 0 0 28px rgba(255, 36, 56, 0.14);
+      transform: rotateX(68deg);
+    }
+
+    .radar-ring.r1 {
+      width: 240px;
+      height: 240px;
+      animation: spinRing 9s linear infinite;
+      border-style: dashed;
+    }
+
+    .radar-ring.r2 {
+      width: 175px;
+      height: 175px;
+      border-color: rgba(255, 36, 56, 0.65);
+      animation: spinRingReverse 6s linear infinite;
+    }
+
+    @keyframes spinRing {
+      from { transform: rotateX(68deg) rotateZ(0deg); }
+      to { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+
+    @keyframes spinRingReverse {
+      from { transform: rotateX(68deg) rotateZ(360deg); }
+      to { transform: rotateX(68deg) rotateZ(0deg); }
+    }
+
+    .avatar-svg {
+      width: 145px;
+      height: 195px;
+      z-index: 2;
+      animation: floatAvatar 4s ease-in-out infinite;
+      filter: drop-shadow(0 14px 25px rgba(0, 0, 0, 0.85));
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .hero-meta-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta-tag span { color: var(--crimson); }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span { color: var(--crimson); }
+
+    .hero-role {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      color: #e2e8f0;
+      margin-bottom: 14px;
+      min-height: 34px;
+    }
+
+    .hero-role .typed { color: var(--crimson); }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--crimson);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+
+    .hero-motto {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      max-width: 610px;
+      margin: 0 auto 28px;
+      font-size: 0.96rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-crimson:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px var(--crimson-glow);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 13px 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--crimson);
+      background: var(--surface-2);
+    }
+
+    /* ================= SECTIONS ================= */
+    section.block {
+      padding: 82px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .sec-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 34px;
+    }
+
+    .sec-heading span { color: var(--crimson); }
+
+    /* Spotlight Card */
+    .spot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .spot-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(350px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 36, 56, 0.1), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .spot-card:hover::before { opacity: 1; }
+
+    .spot-card:hover {
+      border-color: rgba(255, 36, 56, 0.42);
+      transform: translateY(-3px);
+    }
+
+    /* ================= 01 ABOUT ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+    }
+
+    .about-grid p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .info-row span:first-child {
+      font-family: var(--font-mono);
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    /* ================= 02 SKILLS ================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-item { padding: 22px; }
+
+    .skill-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--crimson);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .skill-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .skill-item p {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* ================= 03 DEMO PROJECTS ================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .proj-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proj-banner {
+      height: 200px;
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      background: radial-gradient(circle at center, rgba(255, 36, 56, 0.14), #060609 70%);
+    }
+
+    .proj-banner.blue-bg {
+      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.18), #060609 70%);
+    }
+
+    .proj-ring-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 36, 56, 0.45);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .proj-banner.blue-bg .proj-ring-icon {
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .proj-diamond {
+      width: 50px;
+      height: 50px;
+      border: 2px solid var(--crimson);
+      transform: rotate(45deg);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(255, 36, 56, 0.3);
+    }
+
+    .proj-diamond span {
+      transform: rotate(-45deg);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .proj-circle-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid #3b82f6;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #60a5fa;
+      box-shadow: 0 0 22px rgba(37, 99, 235, 0.35);
+    }
+
+    .proj-content {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .proj-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .proj-meta .badge { color: var(--crimson); }
+
+    .proj-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .proj-content p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .proj-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proj-tech {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .demo-btn {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .demo-btn.blue { background: var(--blue); }
+    .demo-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+
+    /* ================= 04 EDUCATION ================= */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--crimson);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .edu-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .edu-card .score {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .edu-card p {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* ================= 05 CONTACT ================= */
+    .contact-box {
+      text-align: center;
+      padding: 56px 28px;
+    }
+
+    .contact-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      margin-bottom: 12px;
+    }
+
+    .contact-box h2 span { color: var(--crimson); }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 26px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 26px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .socials a:hover { color: var(--crimson); }
+
+    footer {
+      text-align: center;
+      padding: 26px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* ================= INTERACTIVE DEMO MODALS ================= */
+    .demo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 400;
+      display: none;
+      place-items: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .demo-modal.open { display: grid; }
+
+    .demo-shell {
+      width: 100%;
+      max-width: 520px;
+      background: #0b0c10;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .demo-badge-sq {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .close-demo {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* NavRakshak Demo Styles */
+    .nr-status {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      transition: all 0.25s;
+    }
+
+    .nr-status.emergency {
+      background: rgba(255, 36, 56, 0.16);
+      border-color: var(--crimson);
+    }
+
+    .nr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .nr-tile {
+      background: #13151c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .nr-tile:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .nr-tile.sos-tile:hover { border-color: var(--crimson); }
+
+    .nr-tile strong {
+      display: block;
+      font-family: var(--font-display);
+      margin-top: 6px;
+    }
+
+    .nr-tile small {
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .nr-log {
+      background: #07080b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      max-height: 125px;
+      overflow-y: auto;
+    }
+
+    .nr-log-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+    }
+
+    /* AutoLink Demo Styles */
+    .al-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .al-tab {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #13151c;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .al-tab.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .al-input, .al-select, .al-textarea {
+      width: 100%;
+      background: #06070a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .al-qr-card {
+      background: #111520;
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .al-qr-box {
+      width: 68px;
+      height: 68px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+    }
+
+    .al-qr-box span { background: #040406; border-radius: 1px; }
+    .al-qr-box span.w { background: #fff; }
+
+    .scanner-box {
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      background: #070a12;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .scan-laser {
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: #3b82f6;
+      box-shadow: 0 0 10px #3b82f6;
+      animation: scanMove 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0%, 100% { top: 18px; }
+      50% { top: calc(100% - 18px); }
+    }
+
+    .al-toast {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 880px) {
+      .about-grid,
+      .projects-grid,
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-bar">
+      <a href="#home" class="brand">PARVESH <span>KUMAR</span></a>
+      <button class="menu-trigger" onclick="toggleMenu(true)">
+        <span>MENU</span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- FULLSCREEN ANIMATED MENU -->
+  <div class="nav-overlay" id="navOverlay">
+    <button class="overlay-close" onclick="toggleMenu(false)">CLOSE ✕</button>
+    <a href="#home" onclick="toggleMenu(false)">Home</a>
+    <a href="#about" onclick="toggleMenu(false)">About</a>
+    <a href="#skills" onclick="toggleMenu(false)">Skills</a>
+    <a href="#projects" onclick="toggleMenu(false)">Demo Projects</a>
+    <a href="#education" onclick="toggleMenu(false)">Education</a>
+    <a href="#contact" onclick="toggleMenu(false)">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="radar-stage">
+        <div class="radar-ring r1"></div>
+        <div class="radar-ring r2"></div>
+        <svg class="avatar-svg" viewBox="0 0 140 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="70" cy="36" r="21" fill="#c68b67"/>
+          <path d="M49 34 C49 18, 91 18, 91 34 C86 24, 54 24, 49 34 Z" fill="#0d0d12"/>
+          <rect x="42" y="62" width="56" height="62" rx="16" fill="#181820" stroke="#2d2d3a" stroke-width="1.5"/>
+          <circle cx="82" cy="82" r="2.5" fill="#ff2438"/>
+          <rect x="26" y="68" width="14" height="50" rx="7" fill="#121218"/>
+          <rect x="100" y="68" width="14" height="50" rx="7" fill="#121218"/>
+          <rect x="48" y="124" width="18" height="54" rx="7" fill="#0f0f15"/>
+          <rect x="74" y="124" width="18" height="54" rx="7" fill="#0f0f15"/>
+        </svg>
+      </div>
+
+      <p class="hero-meta-tag">B.TECH CSE STUDENT • <span>SVIET</span> • AGE 20</p>
+      <h1 class="hero-title">Hi, I'm <span>Parvesh Kumar</span></h1>
+      <div class="hero-role">
+        Aspiring <span class="typed" id="typedWord"></span><span class="cursor"></span>
+      </div>
+      <p class="hero-motto">BUILDING. LEARNING. INNOVATING.</p>
+      <p class="hero-desc">
+        2nd-Year (4th Semester) B.Tech Computer Science Engineering student at SVIET, building web interfaces, core programming skills, and interactive demo projects like NavRakshak and AutoLink.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn-crimson">Try Demo Projects ↓</a>
+        <a href="#contact" class="btn-outline">Contact Me →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / ABOUT -->
+  <section id="about" class="block reveal">
+    <div class="container">
+      <span class="sec-tag">01 / ABOUT ME</span>
+      <h2 class="sec-heading">Curious mind.<br><span>Practical builder.</span></h2>
+
+      <div class="about-grid">
+        <div class="spot-card">
+          <p>
+            I am <strong>Parvesh Kumar</strong>, a 20-year-old Computer Science &amp; Engineering student currently pursuing my <strong>B.Tech (2nd Year, 4th Semester) at SVIET</strong>.
+          </p>
+          <p style="margin-bottom: 0;">
+            I enjoy turning ideas into interactive web experiences and working prototypes—combining frontend skills (HTML, CSS, JavaScript), programming fundamentals (C, OOPS, DSA), and creative design in Photoshop.
+          </p>
+        </div>
+
+        <div class="spot-card">
+          <div class="info-list">
+            <div class="info-row"><span>NAME</span><strong>Parvesh Kumar</strong></div>
+            <div class="info-row"><span>AGE</span><strong>20 Years</strong></div>
+            <div class="info-row"><span>DEGREE</span><strong>B.Tech CSE (4th Sem)</strong></div>
+            <div class="info-row" style="border:none;padding-bottom:0;"><span>COLLEGE</span><strong>SVIET</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / SKILLS -->
+  <section id="skills" class="block reveal">
+    <div class="container">
+      <span class="sec-tag">02 / TOOLKIT</span>
+      <h2 class="sec-heading">Skills I'm <span>building.</span></h2>
+
+      <div class="skills-grid">
+        <div class="spot-card skill-item"><span class="skill-num">01</span><h3>HTML</h3><p>Semantic page structure and clean web layouts.</p></div>
+        <div class="spot-card skill-item"><span class="skill-num">02</span><h3>CSS</h3><p>Responsive grids, animations, and modern dark UI.</p></div>
+        <div class="spot-card skill-item"><span class="skill-num">03</span><h3>JavaScript</h3><p>Interactive web logic, DOM control, and live demos.</p></div>
+        <div class="spot-card skill-item"><span class="skill-num">04</span><h3>C Language</h3><p>Structured programming and core logic building.</p></div>
+        <div class="spot-card skill-item"><span class="skill-num">05</span><h3>OOPS</h3><p>Object-oriented design, modularity, and classes.</p></div>
+        <div class="spot-card skill-item"><span class="skill-num">06</span><h3>DSA</h3><p>Data structures &amp; algorithms for problem solving.</p></div>
+        <div class="spot-card skill-item"><span class="skill-num">07</span><h3>Photoshop</h3><p>Visual editing, graphic design, and UI assets.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / DEMO PROJECTS -->
+  <section id="projects" class="block reveal">
+    <div class="container">
+      <span class="sec-tag">03 / INTERACTIVE DEMO PROJECTS</span>
+      <h2 class="sec-heading">Things I've <span>built.</span></h2>
+
+      <div class="projects-grid">
+        <!-- NavRakshak -->
+        <article class="spot-card proj-card">
+          <div class="proj-banner">
+            <div class="proj-ring-icon">
+              <div class="proj-diamond"><span>N</span></div>
+            </div>
+          </div>
+          <div class="proj-content">
+            <div class="proj-meta">
+              <span>DEMO PROJECT / 01</span>
+              <span class="badge">PERSONAL SAFETY</span>
+            </div>
+            <h3>NavRakshak</h3>
+            <p>
+              A working smart personal safety platform connected with the Navrekha band concept—enabling 1-tap SOS alerts, location sharing, and trusted emergency circle management.
+            </p>
+            <div class="proj-footer">
+              <span class="proj-tech">HTML • CSS • JS</span>
+              <button class="demo-btn" onclick="openDemo('navrakshakDemo')">Try Live Demo ↗</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- AutoLink -->
+        <article class="spot-card proj-card">
+          <div class="proj-banner blue-bg">
+            <div class="proj-ring-icon">
+              <div class="proj-circle-logo">AL</div>
+            </div>
+          </div>
+          <div class="proj-content">
+            <div class="proj-meta">
+              <span>DEMO PROJECT / 02</span>
+              <span class="badge" style="color:#60a5fa;">SMART VEHICLE</span>
+            </div>
+            <h3>AutoLink</h3>
+            <p>
+              A smart vehicle communication platform using QR-based vehicle identification and masked messaging so people can contact vehicle owners without exposing private phone numbers.
+            </p>
+            <div class="proj-footer">
+              <span class="proj-tech">HTML • CSS • JS</span>
+              <button class="demo-btn blue" onclick="openDemo('autolinkDemo')">Try Live Demo ↗</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / EDUCATION -->
+  <section id="education" class="block reveal">
+    <div class="container">
+      <span class="sec-tag">04 / EDUCATION</span>
+      <h2 class="sec-heading">Where I'm <span>growing.</span></h2>
+
+      <div class="edu-grid">
+        <div class="spot-card edu-card">
+          <span class="edu-year">CURRENT • 2ND YEAR</span>
+          <h3>B.Tech CSE</h3>
+          <div class="score">4th Sem</div>
+          <p>SVIET — Computer Science &amp; Engineering</p>
+        </div>
+
+        <div class="spot-card edu-card">
+          <span class="edu-year">CLASS 12</span>
+          <h3>HBSE Board</h3>
+          <div class="score">60%</div>
+          <p>Senior Secondary Education</p>
+        </div>
+
+        <div class="spot-card edu-card">
+          <span class="edu-year">CLASS 10</span>
+          <h3>HBSE Board</h3>
+          <div class="score">66%</div>
+          <p>Secondary School Education</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / CONTACT -->
+  <section id="contact" class="block reveal">
+    <div class="container">
+      <span class="sec-tag">05 / CONTACT</span>
+      <div class="spot-card contact-box">
+        <h2>Let's build <span>something.</span></h2>
+        <p>Open to collaborating on web projects, software concepts, and creative designs. Reach out anytime.</p>
+        <!-- Replace with your real email & links -->
+        <a href="mailto:parveshkumar@example.com" class="btn-crimson">Start a Conversation ↗</a>
+        <div class="socials">
+          <a href="#" target="_blank">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/parvesh-kumar-210749430?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://www.instagram.com/_pvx_21_?jplx=MWwyZ2Vwb3A4dGQ4ag==" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> PARVESH KUMAR • B.TECH CSE @ SVIET
+  </footer>
+
+  <!-- ================= DEMO MODAL 1: NAVRAKSHAK (VISUAL ONLY) ================= -->
+  <div class="demo-modal" id="navrakshakDemo" onclick="if(event.target===this) closeDemo('navrakshakDemo')">
+    <div class="demo-shell">
+      <div class="demo-header">
+        <div class="demo-brand">
+          <div class="demo-badge-sq" style="background: var(--orange); color:#fff;">N</div>
+          <span>NavRakshak Demo</span>
+        </div>
+        <button class="close-demo" onclick="closeDemo('navrakshakDemo')">✕</button>
+      </div>
+
+      <div class="nr-status" id="nrStatusBox">
+        <div>
+          <strong id="nrStatusTitle" style="color:#4ade80;">You're Safe</strong>
+          <div id="nrStatusSub" style="font-size:0.78rem; color:var(--muted);">Navrekha Band Connected (92%)</div>
+        </div>
+        <button onclick="resetNR()" style="background:none;border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:6px;font-size:0.72rem;cursor:pointer;">Reset</button>
+      </div>
+
+      <div class="nr-grid">
+        <button class="nr-tile sos-tile" onclick="triggerNR('SOS Alert Triggered', 'Emergency alert sent to trusted circle', true)">
+          <span style="font-size:1.3rem;">🚨</span>
+          <strong>SOS</strong>
+          <small>Emergency Alert</small>
+        </button>
+        <button class="nr-tile" onclick="triggerNR('Location Shared', 'Live GPS coordinates shared', false)">
+          <span style="font-size:1.3rem;">📍</span>
+          <strong>Location</strong>
+          <small>Share Location</small>
+        </button>
+        <button class="nr-tile" onclick="triggerNR('Emergency Call', 'Connecting to trusted contact...', false)">
+          <span style="font-size:1.3rem;">📞</span>
+          <strong>Call</strong>
+          <small>Emergency Contact</small>
+        </button>
+        <button class="nr-tile" onclick="triggerNR('Test Alert', 'Visual safety notification tested', false)">
+          <span style="font-size:1.3rem;">🔔</span>
+          <strong>Alert</strong>
+          <small>Test Notification</small>
+        </button>
+      </div>
+
+      <div class="nr-log" id="nrLog">
+        <div class="nr-log-item"><span>● Navrekha Band Connected</span><span>Ready</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DEMO MODAL 2: AUTOLINK (VISUAL ONLY) ================= -->
+  <div class="demo-modal" id="autolinkDemo" onclick="if(event.target===this) closeDemo('autolinkDemo')">
+    <div class="demo-shell">
+      <div class="demo-header">
+        <div class="demo-brand">
+          <div class="demo-badge-sq" style="background: var(--blue); color:#fff;">A</div>
+          <span>AutoLink Demo</span>
+        </div>
+        <button class="close-demo" onclick="closeDemo('autolinkDemo')">✕</button>
+      </div>
+
+      <div class="al-tabs">
+        <button class="al-tab active" id="tabOwner" onclick="switchALTab('owner')">Vehicle Owner Demo</button>
+        <button class="al-tab" id="tabScanner" onclick="switchALTab('scanner')">QR Scanner Demo</button>
+      </div>
+
+      <!-- TAB 1: OWNER -->
+      <div id="alOwnerView">
+        <input class="al-input" id="alName" placeholder="Owner Name (e.g., Parvesh Kumar)" />
+        <input class="al-input" id="alNumber" placeholder="Vehicle Number (e.g., HR26AB1234)" />
+        <input class="al-input" id="alModel" placeholder="Vehicle Model (e.g., Hyundai Creta)" />
+        <button class="demo-btn blue" style="width:100%;padding:11px;" onclick="generateQR()">Generate AutoLink QR</button>
+
+        <div class="al-qr-card">
+          <div class="al-qr-box">
+            <span></span><span class="w"></span><span></span><span></span>
+            <span class="w"></span><span></span><span class="w"></span><span></span>
+            <span></span><span></span><span class="w"></span><span class="w"></span>
+            <span></span><span class="w"></span><span></span><span></span>
+          </div>
+          <div style="font-size:0.82rem;">
+            <strong id="qrModelDisplay">Not Registered Yet</strong>
+            <div id="qrNumDisplay" style="color:var(--muted);font-family:var(--font-mono);font-size:0.75rem;">—</div>
+            <div style="color:#4ade80;font-size:0.74rem;margin-top:4px;">● Phone Protected (Masked)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SCANNER -->
+      <div id="alScannerView" style="display:none;">
+        <div class="scanner-box">
+          <div class="scan-laser"></div>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);margin-bottom:10px;">AUTO-LINK QR SCANNER READY</div>
+          <button class="demo-btn blue" onclick="scanDemoQR()">Scan Demo QR</button>
+        </div>
+
+        <div id="scanResultBox" style="display:none;">
+          <div style="background:#111520;border:1px solid rgba(34,197,94,0.35);border-radius:10px;padding:12px;margin-bottom:10px;font-size:0.84rem;">
+            <span style="color:#4ade80;font-family:var(--font-mono);font-size:0.7rem;">✓ VEHICLE FOUND</span><br>
+            <strong id="foundVehicle">Hyundai Creta (HR26AB1234)</strong>
+            <div style="color:var(--muted);font-size:0.76rem;">Owner phone number is hidden &amp; protected.</div>
+          </div>
+
+          <select class="al-select" id="alReason">
+            <option>Parking Issue</option>
+            <option>Vehicle Blocking Way</option>
+            <option>Lights Left On</option>
+            <option>Emergency Contact</option>
+          </select>
+          <textarea class="al-textarea" id="alMsg" rows="2" placeholder="Write a masked message to owner..."></textarea>
+          <button class="demo-btn blue" style="width:100%;padding:11px;" onclick="sendMaskedMsg()">Send Masked Message</button>
+          <div class="al-toast" id="alToast"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll Progress
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById("scrollProgress").style.width = pct + "%";
+    });
+
+    // Menu Toggle
+    function toggleMenu(open) {
+      document.getElementById("navOverlay").classList.toggle("open", open);
+    }
+
+    // Typewriter Effect
+    const words = ["Software Engineer", "Web Developer", "Problem Solver", "Photoshop Designer"];
+    let w = 0, c = 0, del = false;
+    const typedEl = document.getElementById("typedWord");
+
+    function typeLoop() {
+      const cur = words[w];
+      typedEl.textContent = cur.substring(0, c);
+      if (!del && c < cur.length) { c++; setTimeout(typeLoop, 85); }
+      else if (del && c > 0) { c--; setTimeout(typeLoop, 45); }
+      else if (!del && c === cur.length) { del = true; setTimeout(typeLoop, 1400); }
+      else { del = false; w = (w + 1) % words.length; setTimeout(typeLoop, 300); }
+    }
+    typeLoop();
+
+    // Spotlight Hover Effect
+    document.querySelectorAll(".spot-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Demo Modal Controls
+    function openDemo(id) { document.getElementById(id).classList.add("open"); }
+    function closeDemo(id) { document.getElementById(id).classList.remove("open"); }
+
+    // NavRakshak Demo Logic (Visual Only)
+    function triggerNR(title, desc, isEmergency) {
+      const box = document.getElementById("nrStatusBox");
+      const stTitle = document.getElementById("nrStatusTitle");
+      const stSub = document.getElementById("nrStatusSub");
+      const log = document.getElementById("nrLog");
+
+      box.classList.toggle("emergency", isEmergency);
+      stTitle.style.color = isEmergency ? "#ff4d5e" : "#4ade80";
+      stTitle.textContent = title;
+      stSub.textContent = desc;
+
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const row = document.createElement("div");
+      row.className = "nr-log-item";
+      row.innerHTML = `<span>● ${title}</span><span>${time}</span>`;
+      log.prepend(row);
+    }
+
+    function resetNR() {
+      const box = document.getElementById("nrStatusBox");
+      box.classList.remove("emergency");
+      document.getElementById("nrStatusTitle").style.color = "#4ade80";
+      document.getElementById("nrStatusTitle").textContent = "You're Safe";
+      document.getElementById("nrStatusSub").textContent = "Navrekha Band Connected (92%)";
+    }
+
+    // AutoLink Demo Logic
+    let registeredVehicle = "Hyundai Creta (HR26AB1234)";
+
+    function switchALTab(tab) {
+      document.getElementById("tabOwner").classList.toggle("active", tab === "owner");
+      document.getElementById("tabScanner").classList.toggle("active", tab === "scanner");
+      document.getElementById("alOwnerView").style.display = tab === "owner" ? "block" : "none";
+      document.getElementById("alScannerView").style.display = tab === "scanner" ? "block" : "none";
+    }
+
+    function generateQR() {
+      const name = document.getElementById("alName").value.trim() || "Parvesh Kumar";
+      const num = document.getElementById("alNumber").value.trim().toUpperCase() || "HR26AB1234";
+      const model = document.getElementById("alModel").value.trim() || "Hyundai Creta";
+      registeredVehicle = `${model} (${num})`;
+      document.getElementById("qrModelDisplay").textContent = `${model} • ${name}`;
+      document.getElementById("qrNumDisplay").textContent = `QR ID: ${num}`;
+    }
+
+    function scanDemoQR() {
+      document.getElementById("foundVehicle").textContent = registeredVehicle;
+      document.getElementById("scanResultBox").style.display = "block";
+      document.getElementById("alToast").style.display = "none";
+    }
+
+    function sendMaskedMsg() {
+      const msg = document.getElementById("alMsg").value.trim();
+      const reason = document.getElementById("alReason").value;
+      const toast = document.getElementById("alToast");
+      toast.style.display = "block";
+
+      if (!msg) {
+        toast.style.background = "rgba(255, 193, 7, 0.14)";
+        toast.style.color = "#fde047";
+        toast.textContent = "⚠ Please write a message first.";
+        return;
+      }
+
+      toast.style.background = "rgba(34, 197, 94, 0.14)";
+      toast.style.color = "#4ade80";
+      toast.textContent = `✓ Masked "${reason}" alert sent safely without exposing numbers!`;
+      document.getElementById("alMsg").value = "";
+    }
+
+  </script>
+</body>
+</html>
